@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game Launcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(40, 40, 60, 0.9);
+            border-radius: 20px;
+            border: 3px solid #00ffff;
+            max-width: 500px;
+        }
+        h1 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .launch-btn {
+            display: inline-block;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            border: 3px solid white;
+            font-weight: bold;
+            margin: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .launch-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #00ffff;
+        }
+        .info h3 {
+            color: #00ffff;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Snake Game</h1>
+        <p style="font-size: 1.2em; margin-bottom: 30px;">Ready to Play!</p>
+        
+        <a href="index.html" class="launch-btn">🚀 LAUNCH GAME</a>
+        
+        <div class="info">
+            <h3>📋 Instructions:</h3>
+            <p><strong>Desktop:</strong> Use Arrow Keys or WASD</p>
+            <p><strong>Mobile:</strong> Swipe or use on-screen buttons</p>
+            <p><strong>Pause:</strong> Press P key</p>
+        </div>
+        
+        <div style="margin-top: 20px; font-size: 0.9em; color: #aaa;">
+            <p>No server needed - Game works directly!</p>
+        </div>
+    </div>
+</body>
+</html>
+

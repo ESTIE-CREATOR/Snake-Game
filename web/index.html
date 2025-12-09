@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Classic Snake Game - Play on Telegram, Android, iOS, and Desktop">
+    <title>Snake Game - Classic Edition</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">SNAKE GAME</h1>
+                <p class="game-subtitle">Classic Edition</p>
+                <div id="high-score-display" class="high-score">High Score: <span id="high-score-value">0</span></div>
+                <div id="level-display" class="level-display">Level: <span id="current-level">Moderate</span></div>
+                
+                <div class="button-container">
+                    <button id="play-btn" class="game-button primary">Play Game</button>
+                    <button id="settings-btn" class="game-button">Settings</button>
+                    <button id="instructions-btn" class="game-button">How to Play</button>
+                </div>
+                
+                <div class="controls-info">
+                    <p class="info-text">Use arrow keys or swipe to move</p>
+                    <p class="info-text">P to pause, ESC to quit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <canvas id="game-canvas"></canvas>
+            <div class="game-ui">
+                <div class="score-panel">
+                    <div class="score-item">Score: <span id="score-value">0</span></div>
+                    <div class="score-item">Food: <span id="food-count">0</span></div>
+                    <div class="score-item">Level: <span id="game-level">Moderate</span></div>
+                </div>
+                <button id="pause-btn" class="control-button">⏸ Pause</button>
+            </div>
+            
+            <!-- Swipe Hint (Mobile) -->
+            <div id="swipe-hint" class="swipe-hint hidden">
+                👆 Swipe anywhere to move!
+            </div>
+            
+            <!-- Touch Controls (Mobile) - Optional -->
+            <div id="touch-controls" class="touch-controls">
+                <div class="control-row">
+                    <button class="direction-btn" data-direction="up">↑</button>
+                </div>
+                <div class="control-row">
+                    <button class="direction-btn" data-direction="left">←</button>
+                    <button class="direction-btn" data-direction="down">↓</button>
+                    <button class="direction-btn" data-direction="right">→</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-content">
+                <h2>GAME PAUSED</h2>
+                <div class="button-container">
+                    <button id="resume-btn" class="game-button primary">Resume</button>
+                    <button id="restart-pause-btn" class="game-button">Restart</button>
+                    <button id="menu-from-pause-btn" class="game-button">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen overlay">
+            <div class="game-over-content">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <p class="stat-item">Final Score: <span id="final-score">0</span></p>
+                    <p class="stat-item">Food Eaten: <span id="final-food-count">0</span></p>
+                    <p class="stat-item">Level: <span id="final-level">Moderate</span></p>
+                    <p id="new-high-score" class="new-high-score hidden">🎉 NEW HIGH SCORE! 🎉</p>
+                </div>
+                <div class="button-container">
+                    <button id="play-again-btn" class="game-button primary">Play Again</button>
+                    <button id="menu-from-gameover-btn" class="game-button">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="settings-wrapper">
+                <h2 class="settings-title">⚙️ SETTINGS</h2>
+                
+                <!-- Difficulty Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <span class="card-icon">🎯</span>
+                        <span class="card-title">Difficulty Level</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="difficulty-options">
+                            <button class="difficulty-option" data-level="easy">
+                                <span class="option-name">Easy</span>
+                                <span class="option-check">✓</span>
+                            </button>
+                            <button class="difficulty-option active" data-level="moderate">
+                                <span class="option-name">Moderate</span>
+                                <span class="option-check">✓</span>
+                            </button>
+                            <button class="difficulty-option" data-level="hard">
+                                <span class="option-name">Hard</span>
+                                <span class="option-check">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sound Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <span class="card-icon">🔊</span>
+                        <span class="card-title">Sound Effects</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="switch-container">
+                            <span class="switch-label">Enable Sound</span>
+                            <label class="modern-switch">
+                                <input type="checkbox" id="sound-toggle-checkbox" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Volume Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <span class="card-icon">🔉</span>
+                        <span class="card-title">Volume</span>
+                        <span class="card-value" id="volume-display">50%</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="volume-slider-container">
+                            <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="50">
+                            <div class="volume-marks">
+                                <span>0</span>
+                                <span>25</span>
+                                <span>50</span>
+                                <span>75</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Theme Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <span class="card-icon">🎨</span>
+                        <span class="card-title">Theme</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="theme-options">
+                            <button class="theme-option active" data-theme="dark">
+                                <span class="theme-icon">🌙</span>
+                                <span class="theme-name">Dark</span>
+                                <span class="option-check">✓</span>
+                            </button>
+                            <button class="theme-option" data-theme="light">
+                                <span class="theme-icon">☀️</span>
+                                <span class="theme-name">Light</span>
+                                <span class="option-check">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Back Button -->
+                <div class="settings-footer">
+                    <button id="back-btn" class="back-button">← Back to Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div id="instructions-screen" class="screen">
+            <div class="instructions-content">
+                <h2>HOW TO PLAY</h2>
+                <div class="instructions-section">
+                    <h3>🎮 Controls</h3>
+                    <div class="instruction-item">
+                        <strong>Desktop/Laptop:</strong>
+                        <ul>
+                            <li>Arrow Keys or WASD - Move the snake</li>
+                            <li>P - Pause/Resume</li>
+                            <li>ESC - Return to menu</li>
+                        </ul>
+                    </div>
+                    <div class="instruction-item">
+                        <strong>Mobile/Tablet (Android/iOS):</strong>
+                        <ul>
+                            <li><strong>🔄 Swipe anywhere on screen</strong> - Move the snake (UP, DOWN, LEFT, RIGHT)</li>
+                            <li><strong>⬆️⬇️⬅️➡️ Arrow buttons</strong> - Alternative way to move (optional)</li>
+                            <li><strong>⏸️ Pause button</strong> - Pause/Resume game</li>
+                            <li><strong>💡 Tip:</strong> Swiping is easier and faster than buttons!</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="instructions-section">
+                    <h3>🍎 Gameplay</h3>
+                    <ul>
+                        <li>Eat red circles to grow and score 10 points</li>
+                        <li>Every 5th food is a special white circle worth 50 points!</li>
+                        <li>Avoid hitting walls or your own tail</li>
+                        <li>The snake grows longer with each food eaten</li>
+                    </ul>
+                </div>
+                <div class="instructions-section">
+                    <h3>📱 Telegram Mini App</h3>
+                    <ul>
+                        <li>Works on all devices through Telegram</li>
+                        <li>High scores are saved automatically</li>
+                    </ul>
+                </div>
+                <div class="button-container">
+                    <button id="back-from-instructions-btn" class="game-button">Back to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="telegram-integration.js"></script>
+</body>
+</html>
+

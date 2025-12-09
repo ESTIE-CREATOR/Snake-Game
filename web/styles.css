@@ -1,0 +1,1055 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen.overlay {
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    overflow-y: auto;
+}
+
+/* Game screen should not scroll */
+#game-screen {
+    overflow: hidden;
+    padding: 0;
+    justify-content: center;
+}
+
+/* Typography */
+.game-title {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.game-subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #00ffff;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: #ffd700;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: #00ffff;
+    margin-bottom: 1rem;
+}
+
+/* Menu Screen */
+.menu-content, .pause-content, .game-over-content, .settings-content, .instructions-content {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    max-height: 90vh;
+}
+
+.high-score, .level-display {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin: 1rem 0;
+    color: #ffffff;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 300px;
+    margin: 2rem auto;
+}
+
+.game-button {
+    padding: 1rem 2rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: bold;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4682b4 0%, #5a9bd4 100%);
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.game-button:hover, .game-button:active {
+    background: linear-gradient(135deg, #5a9bd4 0%, #6eb5e8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+
+.game-button.primary {
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+}
+
+.game-button.primary:hover, .game-button.primary:active {
+    background: linear-gradient(135deg, #228b22 0%, #32cd32 100%);
+}
+
+.control-button {
+    padding: 0.8rem 1.5rem;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    background: rgba(70, 130, 180, 0.8);
+    color: #ffffff;
+    cursor: pointer;
+    pointer-events: auto;
+    flex-shrink: 0;
+}
+
+/* Game Canvas */
+#game-screen {
+    background: #000000;
+    overflow: hidden;
+    padding: 0;
+}
+
+#game-canvas {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 200px);
+    border: 2px solid #333;
+    background: #000000;
+    touch-action: none; /* Prevent scrolling on canvas */
+    margin-top: 0;
+}
+
+
+.game-ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 10;
+    gap: 10px;
+}
+
+.score-panel {
+    background: rgba(40, 40, 60, 0.9);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    pointer-events: auto;
+    flex-shrink: 0;
+}
+
+.score-item {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    margin: 0.3rem 0;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* Touch Controls (Mobile) */
+.touch-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.touch-controls.visible {
+    display: flex;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.direction-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    background: rgba(70, 130, 180, 0.8);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+}
+
+.direction-btn:active {
+    background: rgba(100, 160, 210, 1);
+    transform: scale(0.95);
+}
+
+/* Settings - Modern Card Layout */
+.settings-wrapper {
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+    padding-bottom: 2rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 215, 0, 0.5) rgba(0, 0, 0, 0.2);
+}
+
+.settings-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.settings-wrapper::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.settings-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.5);
+    border-radius: 4px;
+}
+
+.settings-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.7);
+}
+
+.settings-title {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.settings-card {
+    background: rgba(30, 30, 50, 0.95);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.settings-card:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background: rgba(40, 40, 60, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 1rem;
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.card-title {
+    flex: 1;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-value {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: #00ffff;
+    font-weight: bold;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* Difficulty Options */
+.difficulty-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.difficulty-option {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(50, 50, 70, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    font-weight: 500;
+}
+
+.difficulty-option:hover {
+    background: rgba(70, 130, 180, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+}
+
+.difficulty-option.active {
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    border-color: #ffd700;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    transform: translateX(0);
+}
+
+.option-name {
+    flex: 1;
+    text-align: left;
+}
+
+.option-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.difficulty-option.active .option-check,
+.theme-option.active .option-check {
+    opacity: 1;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Modern Switch */
+.switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.switch-label {
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.modern-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.modern-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(100, 100, 100, 0.5);
+    transition: 0.4s;
+    border-radius: 34px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.modern-switch input:checked + .switch-slider {
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    border-color: #ffd700;
+}
+
+.modern-switch input:checked + .switch-slider:before {
+    transform: translateX(28px);
+    box-shadow: 0 2px 6px rgba(255, 215, 0, 0.5);
+}
+
+/* Volume Slider */
+.volume-slider-container {
+    padding: 1rem 0;
+}
+
+.volume-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(100, 100, 100, 0.3);
+    outline: none;
+    -webkit-appearance: none;
+    margin-bottom: 0.5rem;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    cursor: pointer;
+    border: 3px solid #ffd700;
+    box-shadow: 0 2px 6px rgba(255, 215, 0, 0.4);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    cursor: pointer;
+    border: 3px solid #ffd700;
+    box-shadow: 0 2px 6px rgba(255, 215, 0, 0.4);
+}
+
+.volume-marks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 0.5rem;
+}
+
+/* Theme Options */
+.theme-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.theme-option {
+    flex: 1;
+    padding: 1.2rem 1rem;
+    background: rgba(50, 50, 70, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-weight: 500;
+}
+
+.theme-option:hover {
+    background: rgba(70, 130, 180, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.theme-option.active {
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    border-color: #ffd700;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    transform: translateY(0);
+}
+
+.theme-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.theme-name {
+    font-weight: bold;
+}
+
+/* Settings Footer */
+.settings-footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.back-button {
+    padding: 1rem 2rem;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    font-weight: bold;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    background: rgba(70, 130, 180, 0.8);
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+}
+
+.back-button:hover {
+    background: rgba(100, 160, 210, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Instructions */
+.instructions-section {
+    margin: 1.5rem 0;
+    text-align: left;
+    background: rgba(40, 40, 60, 0.5);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.instruction-item {
+    margin: 1rem 0;
+}
+
+.instruction-item ul {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.instruction-item li {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+}
+
+/* Game Over */
+.game-over-title {
+    color: #ff4444;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.final-stats {
+    margin: 2rem 0;
+}
+
+.stat-item {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    margin: 1rem 0;
+    color: #ffffff;
+}
+
+.new-high-score {
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    color: #ffd700;
+    font-weight: bold;
+    margin: 1rem 0;
+    animation: pulse 1s infinite;
+}
+
+.new-high-score.hidden {
+    display: none;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.controls-info {
+    margin-top: 2rem;
+}
+
+.info-text {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: #cccccc;
+    margin: 0.5rem 0;
+}
+
+/* Responsive Design - Mobile First */
+@media (max-width: 768px) {
+    /* Base adjustments */
+    body {
+        font-size: 14px;
+    }
+    
+    /* Menu Screen */
+    .menu-content, .pause-content, .game-over-content, .instructions-content {
+        padding: 1rem;
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    .game-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+        margin-bottom: 0.5rem;
+    }
+    
+    .game-subtitle {
+        font-size: clamp(0.9rem, 4vw, 1.2rem);
+        margin-bottom: 1rem;
+    }
+    
+    .button-container {
+        max-width: 100%;
+        gap: 0.8rem;
+    }
+    
+    .game-button {
+        padding: 0.9rem 1.5rem;
+        font-size: clamp(0.95rem, 3vw, 1.1rem);
+        width: 100%;
+    }
+    
+    /* Settings Screen */
+    .settings-wrapper {
+        padding: 0.5rem;
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    .settings-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        margin-bottom: 1rem;
+    }
+    
+    .settings-card {
+        margin-bottom: 1rem;
+        border-radius: 12px;
+    }
+    
+    .card-header {
+        padding: 0.9rem 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .card-icon {
+        font-size: 1.5rem;
+    }
+    
+    .card-title {
+        font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+    
+    .card-content {
+        padding: 1rem;
+    }
+    
+    .difficulty-option {
+        padding: 0.85rem 1rem;
+        font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+    
+    .switch-container {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .switch-label {
+        font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+    
+    .modern-switch {
+        width: 50px;
+        height: 26px;
+    }
+    
+    .switch-slider:before {
+        height: 18px;
+        width: 18px;
+        left: 2px;
+        bottom: 2px;
+    }
+    
+    .modern-switch input:checked + .switch-slider:before {
+        transform: translateX(24px);
+    }
+    
+    .volume-slider-container {
+        padding: 0.8rem 0;
+    }
+    
+    .volume-slider {
+        height: 6px;
+    }
+    
+    .volume-slider::-webkit-slider-thumb {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .volume-slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .volume-marks {
+        font-size: 0.7rem;
+    }
+    
+    .theme-options {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .theme-option {
+        flex: none;
+        padding: 1rem;
+        font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+    
+    .theme-icon {
+        font-size: 1.5rem;
+    }
+    
+    .back-button {
+        padding: 0.9rem 1.5rem;
+        font-size: clamp(0.95rem, 3vw, 1rem);
+        max-width: 100%;
+    }
+    
+    /* Game Screen */
+    .game-ui {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.5rem;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        z-index: 10;
+    }
+    
+    .score-panel {
+        padding: 0.6rem 0.9rem;
+        font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        flex-shrink: 0;
+        max-width: 45%;
+    }
+    
+    .score-item {
+        font-size: clamp(0.75rem, 2vw, 0.85rem);
+        margin: 0.15rem 0;
+        white-space: nowrap;
+    }
+    
+    .control-button {
+        padding: 0.7rem 1rem;
+        font-size: clamp(0.8rem, 2vw, 0.9rem);
+        flex-shrink: 0;
+        pointer-events: auto;
+    }
+    
+    #game-canvas {
+        max-width: 100%;
+        width: 100%;
+        margin-top: 70px; /* Space for UI elements at top */
+        max-height: calc(100vh - 250px); /* Account for UI (70px) + touch controls (180px) */
+    }
+    
+    /* Touch Controls - Optional, can be hidden */
+    .touch-controls {
+        display: flex;
+        bottom: 15px;
+        gap: 8px;
+        opacity: 0.7; /* Make them less prominent since swiping is primary */
+    }
+    
+    .touch-controls.hidden {
+        display: none;
+    }
+    
+    .direction-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+        border-radius: 8px;
+        opacity: 0.8;
+    }
+    
+    .direction-btn:active {
+        opacity: 1;
+    }
+    
+    /* Swipe hint */
+    .swipe-hint {
+        position: absolute;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: #ffd700;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: clamp(0.75rem, 2vw, 0.9rem);
+        pointer-events: none;
+        animation: fadeInOut 3s ease-in-out infinite;
+        z-index: 5;
+    }
+    
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+    }
+    
+    .swipe-hint.hidden {
+        display: none;
+    }
+    
+    /* Instructions */
+    .instructions-content {
+        padding: 1rem;
+        width: 95%;
+    }
+    
+    .instructions-section {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+    
+    .instruction-item {
+        margin: 0.8rem 0;
+    }
+    
+    .instruction-item ul {
+        margin-left: 1.2rem;
+    }
+    
+    .instruction-item li {
+        font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        line-height: 1.5;
+    }
+    
+    /* Game Over */
+    .game-over-title {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+    
+    .stat-item {
+        font-size: clamp(1rem, 3vw, 1.2rem);
+        margin: 0.8rem 0;
+    }
+    
+    .new-high-score {
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .settings-wrapper {
+        padding: 0.3rem;
+    }
+    
+    .card-header {
+        padding: 0.8rem;
+    }
+    
+    .card-content {
+        padding: 0.8rem;
+    }
+    
+    .difficulty-option {
+        padding: 0.75rem 0.9rem;
+    }
+    
+    .theme-option {
+        padding: 0.9rem;
+    }
+    
+    #game-canvas {
+        max-height: calc(100vh - 300px);
+    }
+    
+    .direction-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.6rem;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .game-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+    
+    .game-subtitle {
+        font-size: clamp(0.8rem, 3vw, 1rem);
+    }
+    
+    #game-canvas {
+        max-height: calc(100vh - 180px);
+    }
+    
+    .touch-controls {
+        bottom: 10px;
+    }
+    
+    .direction-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+    }
+    
+    .settings-wrapper {
+        max-height: 85vh;
+    }
+}
+
+@media (min-width: 769px) {
+    .touch-controls {
+        display: none !important;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .game-subtitle {
+        font-size: 1rem;
+    }
+    
+    #game-canvas {
+        max-height: calc(100vh - 150px);
+    }
+    
+    .touch-controls {
+        bottom: 10px;
+    }
+    
+    .direction-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #game-canvas {
+        max-width: 800px;
+        max-height: 600px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+    #game-canvas {
+        width: 800px;
+        height: 600px;
+    }
+}
+
+/* Light Theme */
+body.light-theme {
+    background: linear-gradient(135deg, #f0f0f5 0%, #e0e0e8 100%);
+    color: #333333;
+}
+
+body.light-theme .game-title {
+    color: #ff6b00;
+}
+
+body.light-theme .game-subtitle {
+    color: #0066cc;
+}
+
+body.light-theme .score-panel {
+    background: rgba(220, 220, 230, 0.9);
+    color: #333333;
+}
+
+body.light-theme .settings-section {
+    background: rgba(220, 220, 230, 0.5);
+    border-color: #999;
+}
+
+body.light-theme .instructions-section {
+    background: rgba(220, 220, 230, 0.5);
+}
+

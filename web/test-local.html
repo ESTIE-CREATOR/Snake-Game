@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Snake Game Locally</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 10px;
+            border: 2px solid #00ffff;
+        }
+        h1 {
+            color: #ffd700;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, #4682b4 0%, #5a9bd4 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            background: linear-gradient(135deg, #5a9bd4 0%, #6eb5e8 100%);
+            transform: translateY(-2px);
+        }
+        .info {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid #00ffff;
+            text-align: left;
+        }
+        .warning {
+            background: rgba(255, 215, 0, 0.1);
+            border-left-color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Snake Game - Local Test</h1>
+        <p>Click the button below to test your game locally!</p>
+        
+        <a href="index.html" class="button">🚀 Launch Game</a>
+        
+        <div class="info">
+            <h3>📋 Quick Test Instructions:</h3>
+            <ul>
+                <li><strong>Desktop:</strong> Use Arrow Keys or WASD to move</li>
+                <li><strong>Mobile:</strong> Swipe or use on-screen buttons</li>
+                <li><strong>Pause:</strong> Press P key or click pause button</li>
+                <li><strong>Settings:</strong> Click Settings button from main menu</li>
+            </ul>
+        </div>
+        
+        <div class="info warning">
+            <h3>⚠️ Important Notes:</h3>
+            <ul>
+                <li>Some Telegram features won't work locally (that's normal!)</li>
+                <li>Game will work fully when deployed to Telegram</li>
+                <li>High scores are saved in browser localStorage</li>
+                <li>Test on different screen sizes to ensure responsiveness</li>
+            </ul>
+        </div>
+        
+        <div class="info">
+            <h3>📱 For Telegram Deployment:</h3>
+            <p>See <strong>DEPLOYMENT.md</strong> file for complete instructions on how to deploy to Telegram Mini Apps!</p>
+        </div>
+    </div>
+</body>
+</html>
+

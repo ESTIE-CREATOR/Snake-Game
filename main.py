@@ -282,7 +282,12 @@ class SnakeGame:
                 # Play eating sound
                 self.sound_manager.play_eat_sound()
                 
-                self.score += 10
+                # Add score: 50 points (5 marks) for special food, 10 points (1 mark) for regular food
+                if self.food.is_special_food:
+                    self.score += 50  # 5 marks for big circle
+                else:
+                    self.score += 10  # 1 mark for small circle
+                
                 self.food_count += 1
                 self.snake.grow_snake()
                 self.food.spawn(self.snake.body, self.food_count)
