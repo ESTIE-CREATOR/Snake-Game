@@ -1,0 +1,19 @@
+# Netlify Configuration for Static Site
+# This is a pure HTML/CSS/JavaScript game - NO Python needed!
+
+[build]
+  # Skip all builds - just serve static files
+  command = ""
+  publish = "."
+
+# Don't install any dependencies
+[build.environment]
+  SKIP_PYTHON_BUILD = "true"
+  NPM_FLAGS = "--ignore-scripts"
+
+# Redirect all routes to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
